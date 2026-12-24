@@ -72,6 +72,9 @@ var currently_selected_decoration := 0
 @export var original_count_color : Color
 @export var over_limit_count_color : Color
 
+@export var flag : PackedScene
+@export var flag_container : Node
+
 func has_started() -> bool:
 	return (state != STATES.NOT_STARTED)
 	
@@ -123,6 +126,16 @@ func new_data_update(received_info):
 	var picked_name = data["name"]
 	var selection_value = data["picked"]
 	var pos_x = data["x"]
+	
+	var new_flag = flag.instantiate()
+	var flag_sprite = new_flag.find_child("Sprite2D", true, false)
+	flag_container.add_child(new_flag)
+	
+	flag_sprite.texture = decorations[int(selection_value)]
+	flag_sprite.global_position = Vector2(pos_x, player.global_position.y)
+	
+	new_flag.plr_name = picked_name
+	new_flag.message = msg
 	
 func on_login_failed(err, msg):
 	print(msg)

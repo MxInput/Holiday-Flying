@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://dujpyi2xhw6qo"]
 
+[ext_resource type="Script" uid="uid://b2a1co3m3317d" path="res://scenes/flag_info.gd" id="1_32e5v"]
 [ext_resource type="Texture2D" uid="uid://rgkd5uuxpif5" path="res://images/snowglobe.png" id="1_76ss4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_32e5v"]
 size = Vector2(105, 113)
 
 [node name="flag" type="Node2D" unique_id=1226190859]
+z_index = 1
+script = ExtResource("1_32e5v")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=881545433]
 texture = ExtResource("1_76ss4")

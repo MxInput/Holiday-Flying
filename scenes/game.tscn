@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://01ew6fepfd5g" path="res://images/selected_outline.png" id="10_37s47"]
 [ext_resource type="Texture2D" uid="uid://2jgprrqk3ogs" path="res://images/outline.png" id="11_bt5mj"]
 [ext_resource type="Texture2D" uid="uid://d1rfuk2gv31bv" path="res://images/skip_btn.png" id="11_ca42v"]
+[ext_resource type="PackedScene" uid="uid://dujpyi2xhw6qo" path="res://scenes/flag.tscn" id="12_bt5mj"]
 [ext_resource type="Texture2D" uid="uid://k2p1qycf778o" path="res://images/behind_instruction.png" id="12_rysoc"]
 [ext_resource type="Texture2D" uid="uid://dp0edyx4obkpc" path="res://images/enter_btn.png" id="12_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://bnrh6j5k0gulx" path="res://images/behind_restart.png" id="13_ssvqc"]
@@ -231,7 +232,7 @@ sources/1 = SubResource("TileSetAtlasSource_iywne")
 
 [node name="Game" type="Node" unique_id=1435704927]
 
-[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder", "end_timer", "death_menu", "name_text", "message_text", "decor_container", "word_count")]
+[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder", "end_timer", "death_menu", "name_text", "message_text", "decor_container", "word_count", "flag_container")]
 script = ExtResource("1_uwrxv")
 player = NodePath("../Player")
 plr_sprite = NodePath("../Player/Character/AnimatedSprite2D")
@@ -259,6 +260,8 @@ decor_container = NodePath("../CanvasLayer/DeathMenu/ScrollContainer/HBoxContain
 word_count = NodePath("../CanvasLayer/DeathMenu/WordCount")
 original_count_color = Color(0.15686275, 0.36078432, 0.76862746, 1)
 over_limit_count_color = Color(0.6865867, 0.1696462, 0.22511497, 1)
+flag = ExtResource("12_bt5mj")
+flag_container = NodePath("../FlagContainer")
 
 [node name="Spawn" type="Timer" parent="StateManager" unique_id=1221318828]
 wait_time = 3.0
@@ -438,6 +441,8 @@ tile_map_data = PackedByteArray("AAD3//r/AQAAAAAAAAD3//v/AAAAAAAAAAD3//z/AAAAAAE
 tile_set = SubResource("TileSet_g2els")
 
 [node name="EnemyHolder" type="Node" parent="." unique_id=2129399975]
+
+[node name="FlagContainer" type="Node" parent="." unique_id=1179885025]
 
 [connection signal="timeout" from="StateManager/Spawn" to="StateManager" method="_on_spawn_timeout"]
 [connection signal="timeout" from="StateManager/Ended" to="StateManager" method="_on_ended_timeout"]
