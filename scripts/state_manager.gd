@@ -41,6 +41,7 @@ const MIN_Y_SNOW := -80
 const MAX_Y_SNOW := 124
 
 const SPAWN_OFFSET := 1500
+const SCREEN_OFFSET := 300
 
 func has_started() -> bool:
 	return (state != STATES.NOT_STARTED)
@@ -75,6 +76,12 @@ func on_login_succeeded(msg):
 	print("succeeded")
 	successful_auth = true
 	
+func check_if_off_screen():
+	for enemy in enemy_holder.get_children():
+		if (enemy.global_position.x < character.global_position.x - SCREEN_OFFSET):
+			enemy_holder.remove_child(enemy)
+			enemy.queue_free()
+	
 func _process(delta):
 	if (Input.is_action_just_pressed("click")):
 		if (!has_started()):
@@ -93,6 +100,8 @@ func _process(delta):
 		
 		distance += DIST_INC * delta
 		dist_teller.text = str(snapped(distance, 0.01)) + " miles"
+	
+	check_if_off_screen()
 	
 func hit() -> void:
 	if (state != STATES.DEAD):

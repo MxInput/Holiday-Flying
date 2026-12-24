@@ -235,7 +235,7 @@ enemy_bird = ExtResource("4_dinhu")
 enemy_holder = NodePath("../EnemyHolder")
 
 [node name="Spawn" type="Timer" parent="StateManager" unique_id=1221318828]
-wait_time = 10.0
+wait_time = 4.0
 one_shot = true
 
 [node name="Borders" type="Node2D" parent="." unique_id=1542748401]
