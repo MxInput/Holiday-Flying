@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://br7us881q5syi"]
+
+[ext_resource type="Texture2D" uid="uid://2jgprrqk3ogs" path="res://images/outline.png" id="1_pnwr1"]
+[ext_resource type="Texture2D" uid="uid://01ew6fepfd5g" path="res://images/selected_outline.png" id="2_kp6es"]
+[ext_resource type="Texture2D" uid="uid://cfrxvta0hhdn6" path="res://images/bell.png" id="3_kp6es"]
+
+[node name="Selection" type="TextureButton" unique_id=31825106]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+texture_normal = ExtResource("1_pnwr1")
+texture_hover = ExtResource("2_kp6es")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Item" type="TextureRect" parent="." unique_id=983709719]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+texture = ExtResource("3_kp6es")
+expand_mode = 1

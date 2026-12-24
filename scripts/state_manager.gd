@@ -54,6 +54,14 @@ var can_restart := false
 @export var name_text : LineEdit
 @export var message_text : TextEdit
 
+@export var bell_texture : CompressedTexture2D
+@export var bear_texture : CompressedTexture2D
+@export var snowglobe_texture : CompressedTexture2D
+
+@export var selection_temp : PackedScene
+
+@onready var decorations := [bell_texture, bear_texture, snowglobe_texture]
+
 func has_started() -> bool:
 	return (state != STATES.NOT_STARTED)
 	
@@ -79,6 +87,10 @@ func _ready() -> void:
 	Firebase.Auth.login_failed.connect(on_login_failed)
 	Firebase.Auth.signup_succeeded.connect(on_login_succeeded)
 	Firebase.Auth.login_anonymous()
+	
+	for decor in decorations:
+		var created_selection := selection_temp.instantiate()
+		
 	
 func on_login_failed(err, msg):
 	print(msg)
@@ -151,7 +163,8 @@ func _on_enter_button_down() -> void:
 		var entered_message := message_text.text
 		
 		if (entered_message.length() > 0 && entered_name.length() > 0):
-			db_ref.push({'name': entered_name,'message': entered_message,'picked': 2,'x': character.x}) 
+			db_ref.push({'name': entered_name,'message': entered_message,'picked': 2,'x': character.global_position.x}) 
 			
-		
+	if (can_restart):	
+		get_tree().reload_current_scene()
 			

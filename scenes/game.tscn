@@ -10,12 +10,16 @@
 [ext_resource type="Texture2D" uid="uid://l2qxjsb83fi8" path="res://images/ground.png" id="4_lbhrr"]
 [ext_resource type="FontFile" uid="uid://dl0sueqwotdk3" path="res://fonts/RonysiswadiArchitect4-qZmp2.ttf" id="4_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://byqmamjce48jw" path="res://images/map.png" id="5_iywne"]
+[ext_resource type="Texture2D" uid="uid://cfrxvta0hhdn6" path="res://images/bell.png" id="6_1kice"]
 [ext_resource type="Texture2D" uid="uid://cic6v2evc0vn2" path="res://images/above_sky.png" id="6_p57ef"]
+[ext_resource type="Texture2D" uid="uid://b7bpde58f0bci" path="res://images/bear.png" id="7_5newe"]
+[ext_resource type="Texture2D" uid="uid://rgkd5uuxpif5" path="res://images/snowglobe.png" id="8_37s47"]
 [ext_resource type="Texture2D" uid="uid://dw7x1305ngpbb" path="res://images/menu.png" id="9_dinhu"]
 [ext_resource type="Texture2D" uid="uid://d1rfuk2gv31bv" path="res://images/skip_btn.png" id="11_ca42v"]
 [ext_resource type="Texture2D" uid="uid://k2p1qycf778o" path="res://images/behind_instruction.png" id="12_rysoc"]
 [ext_resource type="Texture2D" uid="uid://dp0edyx4obkpc" path="res://images/enter_btn.png" id="12_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://bnrh6j5k0gulx" path="res://images/behind_restart.png" id="13_ssvqc"]
+[ext_resource type="PackedScene" uid="uid://br7us881q5syi" path="res://scenes/selection.tscn" id="14_rysoc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g2els"]
 texture = ExtResource("4_lbhrr")
@@ -243,6 +247,10 @@ end_timer = NodePath("Ended")
 death_menu = NodePath("../CanvasLayer/DeathMenu")
 name_text = NodePath("../CanvasLayer/DeathMenu/NameEntry")
 message_text = NodePath("../CanvasLayer/DeathMenu/MessageEntry")
+bell_texture = ExtResource("6_1kice")
+bear_texture = ExtResource("7_5newe")
+snowglobe_texture = ExtResource("8_37s47")
+selection_temp = ExtResource("14_rysoc")
 
 [node name="Spawn" type="Timer" parent="StateManager" unique_id=1221318828]
 wait_time = 3.0
@@ -329,9 +337,9 @@ texture = ExtResource("12_rysoc")
 [node name="MessageEntry" type="TextEdit" parent="CanvasLayer/DeathMenu" unique_id=1660175284]
 layout_mode = 0
 offset_left = 108.5
-offset_top = 222.0
+offset_top = 235.0
 offset_right = 779.5
-offset_bottom = 313.0
+offset_bottom = 326.0
 theme_override_fonts/font = ExtResource("4_u5sy4")
 placeholder_text = "Any characters over 300 will not be visible on messages
 You must enter your name and a message in order for a decoration to be visible"
@@ -340,9 +348,9 @@ wrap_mode = 1
 [node name="NameEntry" type="LineEdit" parent="CanvasLayer/DeathMenu" unique_id=777828305]
 layout_mode = 0
 offset_left = 108.5
-offset_top = 188.0
+offset_top = 201.0
 offset_right = 578.5
-offset_bottom = 220.0
+offset_bottom = 233.0
 theme_override_colors/selection_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 theme_override_fonts/font = ExtResource("4_u5sy4")
 placeholder_text = "Enter your name here!"
@@ -384,17 +392,27 @@ texture_hover = ExtResource("12_ssvqc")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/DeathMenu" unique_id=391819037]
+[node name="WordCount" type="RichTextLabel" parent="CanvasLayer/DeathMenu" unique_id=391819037]
 layout_mode = 0
-offset_left = 311.5
-offset_top = 313.0
-offset_right = 382.5
-offset_bottom = 341.0
+offset_left = 159.5
+offset_top = 364.0
+offset_right = 230.5
+offset_bottom = 392.0
 theme_override_colors/default_color = Color(0.15686275, 0.36078432, 0.76862746, 1)
 theme_override_colors/font_shadow_color = Color(0.13864818, 0.18525028, 0.44086525, 0.70980394)
 theme_override_fonts/normal_font = ExtResource("4_u5sy4")
 theme_override_font_sizes/normal_font_size = 22
 text = "0/300"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/DeathMenu" unique_id=1559950382]
+layout_mode = 0
+offset_left = 93.5
+offset_top = 123.0
+offset_right = 799.5
+offset_bottom = 255.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/DeathMenu/ScrollContainer" unique_id=954043704]
+layout_mode = 2
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1140286113]
 repeat_size = Vector2(1152, 0)
