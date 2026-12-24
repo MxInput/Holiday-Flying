@@ -12,8 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://byqmamjce48jw" path="res://images/map.png" id="5_iywne"]
 [ext_resource type="Texture2D" uid="uid://cic6v2evc0vn2" path="res://images/above_sky.png" id="6_p57ef"]
 [ext_resource type="Texture2D" uid="uid://dw7x1305ngpbb" path="res://images/menu.png" id="9_dinhu"]
-[ext_resource type="Texture2D" uid="uid://dxt6o80w6ytx2" path="res://images/behind.png" id="10_trtic"]
-[ext_resource type="FontFile" uid="uid://nrmhyc38miy8" path="res://fonts/Ronysiswadi14-z82L3.ttf" id="12_ir15t"]
+[ext_resource type="Texture2D" uid="uid://d1rfuk2gv31bv" path="res://images/skip_btn.png" id="11_ca42v"]
+[ext_resource type="Texture2D" uid="uid://k2p1qycf778o" path="res://images/behind_instruction.png" id="12_rysoc"]
+[ext_resource type="Texture2D" uid="uid://dp0edyx4obkpc" path="res://images/enter_btn.png" id="12_ssvqc"]
+[ext_resource type="Texture2D" uid="uid://bnrh6j5k0gulx" path="res://images/behind_restart.png" id="13_ssvqc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g2els"]
 texture = ExtResource("4_lbhrr")
@@ -223,7 +225,7 @@ sources/1 = SubResource("TileSetAtlasSource_iywne")
 
 [node name="Game" type="Node" unique_id=1435704927]
 
-[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "death_text", "spawn_timer", "enemy_holder", "end_timer")]
+[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder", "end_timer", "death_menu", "name_text", "message_text")]
 script = ExtResource("1_uwrxv")
 player = NodePath("../Player")
 plr_sprite = NodePath("../Player/Character/AnimatedSprite2D")
@@ -231,7 +233,6 @@ borders = NodePath("../Borders")
 camera = NodePath("../Camera2D")
 dist_teller = NodePath("../CanvasLayer/Distance")
 tutorial = NodePath("../CanvasLayer/Tutorial")
-death_text = NodePath("")
 spawn_timer = NodePath("Spawn")
 reindeer = ExtResource("2_vtaks")
 snowflake = ExtResource("3_dinhu")
@@ -239,6 +240,9 @@ candy = ExtResource("3_kvpfn")
 enemy_bird = ExtResource("4_dinhu")
 enemy_holder = NodePath("../EnemyHolder")
 end_timer = NodePath("Ended")
+death_menu = NodePath("../CanvasLayer/DeathMenu")
+name_text = NodePath("../CanvasLayer/DeathMenu/NameEntry")
+message_text = NodePath("../CanvasLayer/DeathMenu/MessageEntry")
 
 [node name="Spawn" type="Timer" parent="StateManager" unique_id=1221318828]
 wait_time = 3.0
@@ -266,7 +270,6 @@ state_manager = NodePath("../StateManager")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1315425717]
 
 [node name="Tutorial" type="RichTextLabel" parent="CanvasLayer" unique_id=115891112]
-visible = false
 offset_left = 18.0
 offset_top = 24.0
 offset_right = 1128.0
@@ -281,6 +284,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Distance" type="RichTextLabel" parent="CanvasLayer" unique_id=828042718]
+visible = false
 offset_left = 9.0
 offset_top = 12.0
 offset_right = 290.0
@@ -299,12 +303,28 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -450.5
-offset_top = -120.0
+offset_top = 590.0
 offset_right = 450.5
-offset_bottom = 312.0
+offset_bottom = 1022.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("9_dinhu")
+
+[node name="DeathRestart" type="TextureButton" parent="CanvasLayer/DeathMenu" unique_id=393311259]
+layout_mode = 0
+offset_left = -6.5
+offset_top = -189.0
+offset_right = 893.5
+offset_bottom = 11.0
+texture_normal = ExtResource("13_ssvqc")
+
+[node name="DeathInstruction" type="TextureRect" parent="CanvasLayer/DeathMenu" unique_id=498585355]
+layout_mode = 0
+offset_left = -6.5
+offset_top = -189.0
+offset_right = 893.5
+offset_bottom = 11.0
+texture = ExtResource("12_rysoc")
 
 [node name="MessageEntry" type="TextEdit" parent="CanvasLayer/DeathMenu" unique_id=1660175284]
 layout_mode = 0
@@ -312,7 +332,9 @@ offset_left = 108.5
 offset_top = 222.0
 offset_right = 779.5
 offset_bottom = 313.0
-text = "NARRATOR: (Black screen with text; The sound of buzzing bees can be heard) According to all known laws of aviation, there is no way a bee should be able to fly. Its wings are too small to get its fat "
+theme_override_fonts/font = ExtResource("4_u5sy4")
+placeholder_text = "Any characters over 300 will not be visible on messages
+You must enter your name and a message in order for a decoration to be visible"
 wrap_mode = 1
 
 [node name="NameEntry" type="LineEdit" parent="CanvasLayer/DeathMenu" unique_id=777828305]
@@ -322,82 +344,57 @@ offset_top = 188.0
 offset_right = 578.5
 offset_bottom = 220.0
 theme_override_colors/selection_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
-theme_override_fonts/font = ExtResource("12_ir15t")
-text = "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+theme_override_fonts/font = ExtResource("4_u5sy4")
 placeholder_text = "Enter your name here!"
 max_length = 30
 
-[node name="Skip" type="Button" parent="CanvasLayer/DeathMenu" unique_id=1318520577]
+[node name="Skip" type="TextureButton" parent="CanvasLayer/DeathMenu" unique_id=1918559208]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 181.0
-offset_top = -177.0
-offset_right = 364.0
-offset_bottom = -117.0
+offset_left = 166.0
+offset_top = -188.0
+offset_right = 307.0
+offset_bottom = -122.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.9289175, 0.48599303, 0.26045817, 1)
-theme_override_colors/font_pressed_color = Color(0.9289175, 0.48599303, 0.26045817, 1)
-theme_override_colors/font_hover_color = Color(0.794103, 0.28821367, 0.2560908, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.9289175, 0.48599303, 0.26045817, 1)
-theme_override_fonts/font = ExtResource("12_ir15t")
-theme_override_font_sizes/font_size = 40
-text = "SKIP"
-flat = true
+texture_normal = ExtResource("11_ca42v")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="DeathTop" type="TextureRect" parent="CanvasLayer" unique_id=498585355]
-offset_left = 119.0
-offset_top = 15.0
-offset_right = 1019.0
-offset_bottom = 215.0
-texture = ExtResource("10_trtic")
-
-[node name="Death" type="Button" parent="CanvasLayer/DeathTop" unique_id=883429361]
-visible = false
+[node name="Enter" type="TextureButton" parent="CanvasLayer/DeathMenu" unique_id=858668562]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -423.0
-offset_top = -70.0
-offset_right = 418.0
-offset_bottom = 76.0
+offset_left = -258.0
+offset_top = -180.0
+offset_right = -117.0
+offset_bottom = -114.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.15294118, 0.34901962, 0.7529412, 1)
-theme_override_colors/font_pressed_color = Color(0.15294118, 0.34901962, 0.7529412, 1)
-theme_override_colors/font_hover_color = Color(0.105882354, 0.22745098, 0.57254905, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.15294118, 0.34901962, 0.7529412, 1)
-theme_override_fonts/font = ExtResource("12_ir15t")
-theme_override_font_sizes/font_size = 50
-text = "Click here to try again"
-flat = true
+texture_normal = ExtResource("12_ssvqc")
+texture_pressed = ExtResource("12_ssvqc")
+texture_hover = ExtResource("12_ssvqc")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="Explanation" type="RichTextLabel" parent="CanvasLayer/DeathTop" unique_id=791178342]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -301.0
-offset_top = -46.0
-offset_right = 349.0
-offset_bottom = 56.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/DeathMenu" unique_id=391819037]
+layout_mode = 0
+offset_left = 311.5
+offset_top = 313.0
+offset_right = 382.5
+offset_bottom = 341.0
 theme_override_colors/default_color = Color(0.15686275, 0.36078432, 0.76862746, 1)
-theme_override_fonts/normal_font = ExtResource("12_ir15t")
-theme_override_font_sizes/normal_font_size = 32
-text = "Pick a decoration, then write your name and a message so other birdies know you were here!"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_colors/font_shadow_color = Color(0.13864818, 0.18525028, 0.44086525, 0.70980394)
+theme_override_fonts/normal_font = ExtResource("4_u5sy4")
+theme_override_font_sizes/normal_font_size = 22
+text = "0/300"
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1140286113]
 repeat_size = Vector2(1152, 0)
@@ -416,5 +413,7 @@ tile_set = SubResource("TileSet_g2els")
 
 [connection signal="timeout" from="StateManager/Spawn" to="StateManager" method="_on_spawn_timeout"]
 [connection signal="timeout" from="StateManager/Ended" to="StateManager" method="_on_ended_timeout"]
+[connection signal="button_down" from="CanvasLayer/DeathMenu/Skip" to="StateManager" method="_on_skip_button_down"]
+[connection signal="button_down" from="CanvasLayer/DeathMenu/Enter" to="StateManager" method="_on_enter_button_down"]
 
 [editable path="Player"]

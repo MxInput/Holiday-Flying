@@ -22,7 +22,6 @@ const DIST_INC := 0.2
 @export var dist_teller : RichTextLabel
 
 @export var tutorial : RichTextLabel
-@export var death_text : RichTextLabel
 
 @export var spawn_timer : Timer
 
@@ -50,6 +49,10 @@ const SPAWN_LOWEST_TIME := 1.0
 
 @export var end_timer : Timer
 var can_restart := false
+
+@export var death_menu : TextureRect
+@export var name_text : LineEdit
+@export var message_text : TextEdit
 
 func has_started() -> bool:
 	return (state != STATES.NOT_STARTED)
@@ -101,9 +104,7 @@ func _process(delta):
 			spawn_timer.start()
 		elif (is_alive()):
 			player.jump()	
-		elif (can_restart):	
-			get_tree().reload_current_scene()
-			
+
 	if (is_alive()):
 		borders.global_position.x = character.global_position.x 
 		camera.global_position.x = character.global_position.x + CAM_OFFSET
@@ -125,12 +126,9 @@ func hit() -> void:
 		player.end_moving()
 		
 		end_timer.start()
-		var db_ref = Firebase.Database.get_database_reference("gifts", {})
-		death_text.visible = true	
-			
-		if (successful_auth):
-			print("updated all")
-			db_ref.push({'name': "hello",'message': "start",'picked': 2,'x': 0}) 
+		
+		var tween = get_tree().create_tween()
+		tween.tween_property(death_menu, "global_position", Vector2(death_menu.global_position.x, 228.0), 0.4)
 	
 func _on_spawn_timeout() -> void:
 	if (is_alive()):
@@ -139,3 +137,21 @@ func _on_spawn_timeout() -> void:
 
 func _on_ended_timeout() -> void:
 	can_restart = true
+
+func _on_skip_button_down() -> void:
+	if (can_restart):	
+		get_tree().reload_current_scene()
+
+func _on_enter_button_down() -> void:
+	if (successful_auth):
+		print("updated all")
+		var db_ref = Firebase.Database.get_database_reference("gifts", {})
+		
+		var entered_name := name_text.text
+		var entered_message := message_text.text
+		
+		if (entered_message.length() > 0 && entered_name.length() > 0):
+			db_ref.push({'name': entered_name,'message': entered_message,'picked': 2,'x': character.x}) 
+			
+		
+			
