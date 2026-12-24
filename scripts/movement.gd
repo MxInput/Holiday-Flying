@@ -1,5 +1,7 @@
 extends Node2D
 
+@export var state_manager : Node
+
 @export var character : CharacterBody2D
 @export var sprite : AnimatedSprite2D
 
@@ -14,6 +16,10 @@ var grounded := true
 func start_moving():
 	character.velocity.x = WALK_SPEED
 	sprite.play("walk")
+	
+func end_moving():
+	character.velocity = Vector2.ZERO
+	sprite.play("death")
 
 func jump():
 	character.velocity.y -= JUMP_STRENGTH
@@ -30,14 +36,15 @@ func _process(delta: float) -> void:
 	character.velocity.y += GRAVITY * delta
 	character.move_and_slide()
 	
-	for i in character.get_slide_collision_count():
-		var collision := character.get_slide_collision(i)
-		
-		if (collision.get_collider().get_parent().name == "Ground"):
-			grounded = true
+	if (state_manager.is_alive()):
+		for i in character.get_slide_collision_count():
+			var collision := character.get_slide_collision(i)
 			
-			if (sprite.animation != "walk"):
-				sprite.play("walk")
+			if (collision.get_collider().get_parent().name == "Ground"):
+				grounded = true
+				
+				if (sprite.animation != "walk"):
+					sprite.play("walk")
 
 func _on_unground_timeout() -> void:
 	sprite.play("jump")

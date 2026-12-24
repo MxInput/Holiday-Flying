@@ -73,6 +73,10 @@ func _process(delta):
 		distance += DIST_INC * delta
 		dist_teller.text = str(snapped(distance, 0.01)) + " miles"
 	
+func hit() -> void:
+	state = STATES.DEAD
+	player.end_moving()
+	
 func _on_spawn_timeout() -> void:
 	pick_random_enemy()
 	spawn_timer.start()

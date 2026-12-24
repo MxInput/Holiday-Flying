@@ -244,9 +244,10 @@ position = Vector2(-576, -324)
 [node name="Ceiling" parent="Borders" unique_id=18235708 instance=ExtResource("2_yqjtg")]
 position = Vector2(0, -649)
 
-[node name="Player" parent="." unique_id=191545451 instance=ExtResource("3_lnu2h")]
+[node name="Player" parent="." unique_id=191545451 node_paths=PackedStringArray("state_manager") instance=ExtResource("3_lnu2h")]
 z_index = 1
 position = Vector2(-487, 224)
+state_manager = NodePath("../StateManager")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=326008953]
 

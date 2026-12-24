@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://uhk2f8qfpe5w"]
 
 [ext_resource type="Texture2D" uid="uid://b8gfncsgmn7nc" path="res://images/reindeer.png" id="1_15ei7"]
+[ext_resource type="Script" uid="uid://cu67bio4s7qq8" path="res://scripts/run_forward.gd" id="1_mej25"]
+[ext_resource type="Script" uid="uid://dufexnulhy3b2" path="res://scripts/hit_enemy.gd" id="3_h2ltq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mej25"]
 atlas = ExtResource("1_15ei7")
@@ -43,15 +45,19 @@ size = Vector2(97, 104)
 
 [node name="reindeer" type="Node2D" unique_id=939512583]
 z_index = 2
+script = ExtResource("1_mej25")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2076210907]
 sprite_frames = SubResource("SpriteFrames_g62h8")
 animation = &"trot"
 autoplay = "trot"
-frame_progress = 0.036756188
+frame_progress = 0.60364985
 
 [node name="Area2D" type="Area2D" parent="." unique_id=792234314]
+script = ExtResource("3_h2ltq")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1224700039]
 position = Vector2(-5.5, -2)
 shape = SubResource("RectangleShape2D_i52u3")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

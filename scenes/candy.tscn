@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bruci27wopoep"]
 
 [ext_resource type="Texture2D" uid="uid://dacd6dsgegppg" path="res://images/candy_cane.png" id="1_unhbl"]
+[ext_resource type="Script" uid="uid://dufexnulhy3b2" path="res://scripts/hit_enemy.gd" id="2_v72dg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v72dg"]
 size = Vector2(26, 109)
@@ -14,6 +15,7 @@ size = Vector2(51, 35)
 texture = ExtResource("1_unhbl")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=296445515]
+script = ExtResource("2_v72dg")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1216584130]
 position = Vector2(3, 8.5)
@@ -22,3 +24,5 @@ shape = SubResource("RectangleShape2D_v72dg")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=168815245]
 position = Vector2(-15.5, -25.5)
 shape = SubResource("RectangleShape2D_unhbl")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

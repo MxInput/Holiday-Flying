@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bfsm27f35y4pe"]
 
-[ext_resource type="Script" uid="uid://cu67bio4s7qq8" path="res://scenes/run_forward.gd" id="1_6xa5d"]
+[ext_resource type="Script" uid="uid://cu67bio4s7qq8" path="res://scripts/run_forward.gd" id="1_6xa5d"]
 [ext_resource type="Texture2D" uid="uid://12rae8atqoqa" path="res://images/enemy_bird.png" id="1_pdm0q"]
+[ext_resource type="Script" uid="uid://dufexnulhy3b2" path="res://scripts/hit_enemy.gd" id="3_bxg7b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6xa5d"]
 atlas = ExtResource("1_pdm0q")
@@ -55,10 +56,13 @@ script = ExtResource("1_6xa5d")
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=617435988]
 sprite_frames = SubResource("SpriteFrames_ht4kt")
 autoplay = "default"
-frame_progress = 0.18701231
+frame_progress = 0.22032727
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1511060113]
+script = ExtResource("3_bxg7b")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1498121681]
 position = Vector2(1, -4.5)
 shape = SubResource("RectangleShape2D_y36i8")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

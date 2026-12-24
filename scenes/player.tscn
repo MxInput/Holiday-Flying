@@ -103,7 +103,7 @@ animations = [{
 "duration": 1.1,
 "texture": SubResource("AtlasTexture_ur7pv")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
 "speed": 8.0
 }, {
@@ -178,9 +178,8 @@ unground_timer = NodePath("Character/Unground")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Character" unique_id=2118269645]
 z_index = 2
 sprite_frames = SubResource("SpriteFrames_g2els")
-animation = &"idle"
+animation = &"jump"
 autoplay = "idle"
-frame_progress = 0.85497886
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Character" unique_id=1284829372]
 position = Vector2(2, 0.5)
