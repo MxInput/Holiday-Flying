@@ -15,6 +15,10 @@ run/main_scene="uid://d0dr1t6fe8qc4"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Firebase="*res://addons/godot-firebase/firebase/firebase.tscn"
+
 [display]
 
 window/stretch/mode="canvas_items"
@@ -22,7 +26,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot-firebase/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/http-sse-client/plugin.cfg")
 
 [gui]
 
@@ -42,8 +46,8 @@ click={
 "ctrl_pressed": false,
 "meta_pressed": false,
 "button_mask": 1,
-"position": Vector2(336, 10),
-"global_position": Vector2(345, 58),
+"position": Vector2(230, 25),
+"global_position": Vector2(239, 73),
 "factor": 1.0,
 "button_index": 1,
 "canceled": false,

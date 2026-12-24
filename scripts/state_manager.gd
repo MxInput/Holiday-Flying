@@ -31,6 +31,8 @@ const DIST_INC := 0.2
 @onready var enemies := [reindeer, candy, enemy_bird]
 @export var enemy_holder : Node
 
+var successful_auth := false
+
 const MIN_Y_FLYING := -300
 const MAX_Y_FLYING := -150
 
@@ -54,6 +56,18 @@ func pick_random_enemy() -> void:
 	else:
 		spawned_enemy.global_position.y = player.global_position.y
 	
+func _ready() -> void:
+	Firebase.Auth.login_failed.connect(on_login_failed)
+	Firebase.Auth.signup_succeeded.connect(on_login_succeeded)
+	Firebase.Auth.login_anonymous()
+	
+func on_login_failed(err, msg):
+	print(msg)
+	
+func on_login_succeeded(msg):
+	print("succeeded")
+	successful_auth = true
+	
 func _process(delta):
 	if (Input.is_action_just_pressed("click")):
 		if (!has_started()):
@@ -74,8 +88,15 @@ func _process(delta):
 		dist_teller.text = str(snapped(distance, 0.01)) + " miles"
 	
 func hit() -> void:
-	state = STATES.DEAD
-	player.end_moving()
+	if (state != STATES.DEAD):
+		state = STATES.DEAD
+		player.end_moving()
+		
+		var db_ref = Firebase.Database.get_database_reference("gifts", {})
+			
+		if (successful_auth):
+			print("updated all")
+			db_ref.push({'name': "hello",'message': "start",'picked': 2,'x': 0}) 
 	
 func _on_spawn_timeout() -> void:
 	pick_random_enemy()
