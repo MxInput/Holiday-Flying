@@ -2,12 +2,20 @@
 
 [ext_resource type="Script" uid="uid://cp4dkdrakcxar" path="res://scenes/state_manager.gd" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://b54ejwv0x37yh" path="res://scenes/border.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://cvvdxclajsnq7" path="res://scenes/player.tscn" id="3_lnu2h"]
 
 [node name="Game" type="Node" unique_id=1435704927]
 
-[node name="StateManager" type="Node" parent="." unique_id=570760515]
+[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player")]
 script = ExtResource("1_uwrxv")
+player = NodePath("../Player")
 
 [node name="Borders" type="Node2D" parent="." unique_id=1542748401]
+position = Vector2(-576, -324)
 
 [node name="Ground" parent="Borders" unique_id=458128834 instance=ExtResource("2_yqjtg")]
+
+[node name="Player" parent="." unique_id=191545451 instance=ExtResource("3_lnu2h")]
+position = Vector2(-383, -219)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=326008953]
