@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d0dr1t6fe8qc4"]
+
+[ext_resource type="Script" uid="uid://cp4dkdrakcxar" path="res://scenes/state_manager.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://b54ejwv0x37yh" path="res://scenes/border.tscn" id="2_yqjtg"]
+
+[node name="Game" type="Node" unique_id=1435704927]
+
+[node name="StateManager" type="Node" parent="." unique_id=570760515]
+script = ExtResource("1_uwrxv")
+
+[node name="Borders" type="Node2D" parent="." unique_id=1542748401]
+
+[node name="Ground" parent="Borders" unique_id=458128834 instance=ExtResource("2_yqjtg")]
