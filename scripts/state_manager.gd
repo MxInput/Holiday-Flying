@@ -22,6 +22,7 @@ const DIST_INC := 0.2
 @export var dist_teller : RichTextLabel
 
 @export var tutorial : RichTextLabel
+@export var death_text : RichTextLabel
 
 @export var spawn_timer : Timer
 
@@ -43,6 +44,9 @@ const MAX_Y_SNOW := 124
 
 const SPAWN_OFFSET := 1500
 const SCREEN_OFFSET := 300
+
+const SPAWN_DEC := 0.001
+const SPAWN_LOWEST_TIME := 1.0
 
 func has_started() -> bool:
 	return (state != STATES.NOT_STARTED)
@@ -104,6 +108,12 @@ func _process(delta):
 	
 	check_if_off_screen()
 	
+	if (is_alive() && spawn_timer.wait_time > SPAWN_LOWEST_TIME):
+		spawn_timer.wait_time -= SPAWN_DEC * delta
+		
+		if (spawn_timer.wait_time <= SPAWN_LOWEST_TIME):
+			spawn_timer.wait_time = SPAWN_LOWEST_TIME
+	
 func hit() -> void:
 	if (state != STATES.DEAD):
 		state = STATES.DEAD
@@ -116,5 +126,6 @@ func hit() -> void:
 			db_ref.push({'name': "hello",'message': "start",'picked': 2,'x': 0}) 
 	
 func _on_spawn_timeout() -> void:
-	pick_random_enemy()
-	spawn_timer.start()
+	if (is_alive()):
+		pick_random_enemy()
+		spawn_timer.start()

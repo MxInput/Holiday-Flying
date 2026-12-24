@@ -236,7 +236,7 @@ enemy_bird = ExtResource("4_dinhu")
 enemy_holder = NodePath("../EnemyHolder")
 
 [node name="Spawn" type="Timer" parent="StateManager" unique_id=1221318828]
-wait_time = 4.0
+wait_time = 3.0
 one_shot = true
 
 [node name="Borders" type="Node2D" parent="." unique_id=1542748401]
@@ -270,6 +270,20 @@ Click to jump after starting"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Death" type="RichTextLabel" parent="CanvasLayer" unique_id=942539952]
+visible = false
+offset_left = 429.0
+offset_top = 24.0
+offset_right = 1128.0
+offset_bottom = 124.0
+theme_override_colors/default_color = Color(0.8700458, 0.6773272, 0.43631646, 1)
+theme_override_colors/font_shadow_color = Color(0.14117648, 0.06666667, 0.30588236, 0.53333336)
+theme_override_fonts/normal_font = ExtResource("4_u5sy4")
+theme_override_font_sizes/normal_font_size = 40
+text = "Oh no! Click anywhere to try again"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Distance" type="RichTextLabel" parent="CanvasLayer" unique_id=828042718]
 visible = false
 offset_left = 9.0
@@ -285,7 +299,7 @@ vertical_alignment = 1
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1140286113]
 repeat_size = Vector2(1152, 0)
-repeat_times = 4
+repeat_times = 6
 
 [node name="Ground" type="TileMapLayer" parent="Parallax2D" unique_id=220094392]
 z_index = 1
