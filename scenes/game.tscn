@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://b7bpde58f0bci" path="res://images/bear.png" id="7_5newe"]
 [ext_resource type="Texture2D" uid="uid://rgkd5uuxpif5" path="res://images/snowglobe.png" id="8_37s47"]
 [ext_resource type="Texture2D" uid="uid://dw7x1305ngpbb" path="res://images/menu.png" id="9_dinhu"]
+[ext_resource type="Texture2D" uid="uid://01ew6fepfd5g" path="res://images/selected_outline.png" id="10_37s47"]
+[ext_resource type="Texture2D" uid="uid://2jgprrqk3ogs" path="res://images/outline.png" id="11_bt5mj"]
 [ext_resource type="Texture2D" uid="uid://d1rfuk2gv31bv" path="res://images/skip_btn.png" id="11_ca42v"]
 [ext_resource type="Texture2D" uid="uid://k2p1qycf778o" path="res://images/behind_instruction.png" id="12_rysoc"]
 [ext_resource type="Texture2D" uid="uid://dp0edyx4obkpc" path="res://images/enter_btn.png" id="12_ssvqc"]
@@ -229,7 +231,7 @@ sources/1 = SubResource("TileSetAtlasSource_iywne")
 
 [node name="Game" type="Node" unique_id=1435704927]
 
-[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder", "end_timer", "death_menu", "name_text", "message_text")]
+[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder", "end_timer", "death_menu", "name_text", "message_text", "decor_container", "word_count")]
 script = ExtResource("1_uwrxv")
 player = NodePath("../Player")
 plr_sprite = NodePath("../Player/Character/AnimatedSprite2D")
@@ -251,6 +253,12 @@ bell_texture = ExtResource("6_1kice")
 bear_texture = ExtResource("7_5newe")
 snowglobe_texture = ExtResource("8_37s47")
 selection_temp = ExtResource("14_rysoc")
+selected_texture = ExtResource("10_37s47")
+unselected_texture = ExtResource("11_bt5mj")
+decor_container = NodePath("../CanvasLayer/DeathMenu/ScrollContainer/HBoxContainer")
+word_count = NodePath("../CanvasLayer/DeathMenu/WordCount")
+original_count_color = Color(0.15686275, 0.36078432, 0.76862746, 1)
+over_limit_count_color = Color(0.6865867, 0.1696462, 0.22511497, 1)
 
 [node name="Spawn" type="Timer" parent="StateManager" unique_id=1221318828]
 wait_time = 3.0
@@ -341,7 +349,7 @@ offset_top = 235.0
 offset_right = 779.5
 offset_bottom = 326.0
 theme_override_fonts/font = ExtResource("4_u5sy4")
-placeholder_text = "Any characters over 300 will not be visible on messages
+placeholder_text = "Any characters over 200 will not be visible on messages
 You must enter your name and a message in order for a decoration to be visible"
 wrap_mode = 1
 
@@ -395,21 +403,23 @@ stretch_mode = 0
 [node name="WordCount" type="RichTextLabel" parent="CanvasLayer/DeathMenu" unique_id=391819037]
 layout_mode = 0
 offset_left = 159.5
-offset_top = 364.0
-offset_right = 230.5
-offset_bottom = 392.0
+offset_top = 352.0
+offset_right = 298.5
+offset_bottom = 397.0
 theme_override_colors/default_color = Color(0.15686275, 0.36078432, 0.76862746, 1)
 theme_override_colors/font_shadow_color = Color(0.13864818, 0.18525028, 0.44086525, 0.70980394)
 theme_override_fonts/normal_font = ExtResource("4_u5sy4")
 theme_override_font_sizes/normal_font_size = 22
-text = "0/300"
+text = "0/200"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/DeathMenu" unique_id=1559950382]
 layout_mode = 0
 offset_left = 93.5
 offset_top = 123.0
 offset_right = 799.5
-offset_bottom = 255.0
+offset_bottom = 195.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/DeathMenu/ScrollContainer" unique_id=954043704]
 layout_mode = 2
@@ -431,6 +441,7 @@ tile_set = SubResource("TileSet_g2els")
 
 [connection signal="timeout" from="StateManager/Spawn" to="StateManager" method="_on_spawn_timeout"]
 [connection signal="timeout" from="StateManager/Ended" to="StateManager" method="_on_ended_timeout"]
+[connection signal="text_changed" from="CanvasLayer/DeathMenu/MessageEntry" to="StateManager" method="_on_message_entry_text_changed"]
 [connection signal="button_down" from="CanvasLayer/DeathMenu/Skip" to="StateManager" method="_on_skip_button_down"]
 [connection signal="button_down" from="CanvasLayer/DeathMenu/Enter" to="StateManager" method="_on_enter_button_down"]
 

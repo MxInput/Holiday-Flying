@@ -59,8 +59,18 @@ var can_restart := false
 @export var snowglobe_texture : CompressedTexture2D
 
 @export var selection_temp : PackedScene
+@export var selected_texture : CompressedTexture2D
+@export var unselected_texture : CompressedTexture2D
 
 @onready var decorations := [bell_texture, bear_texture, snowglobe_texture]
+@export var decor_container : HBoxContainer
+
+@export var word_count : RichTextLabel
+
+var currently_selected_decoration := 0 
+
+@export var original_count_color : Color
+@export var over_limit_count_color : Color
 
 func has_started() -> bool:
 	return (state != STATES.NOT_STARTED)
@@ -82,15 +92,37 @@ func pick_random_enemy() -> void:
 		spawned_enemy.global_position.y = randf_range(MIN_Y_SNOW, MAX_Y_SNOW)
 	else:
 		spawned_enemy.global_position.y = player.global_position.y
-	
+
+func get_flags() -> void:
+	var db_ref = Firebase.Database.get_database_reference("gifts", {})
+		
+	db_ref.new_data_update.connect(new_data_update)
+		
 func _ready() -> void:
 	Firebase.Auth.login_failed.connect(on_login_failed)
 	Firebase.Auth.signup_succeeded.connect(on_login_succeeded)
 	Firebase.Auth.login_anonymous()
 	
+	var count := 0
+	
 	for decor in decorations:
 		var created_selection := selection_temp.instantiate()
+		var item_display = created_selection.find_child("Item", true, false)
 		
+		if (count == 0):
+			created_selection.texture_normal = selected_texture
+			
+		decor_container.add_child(created_selection)
+		item_display.texture = decorations[count]
+		count += 1
+		
+func new_data_update(received_info):
+	var data = received_info["data"]
+	
+	var msg = data["message"]
+	var picked_name = data["name"]
+	var selection_value = data["picked"]
+	var pos_x = data["x"]
 	
 func on_login_failed(err, msg):
 	print(msg)
@@ -98,6 +130,15 @@ func on_login_failed(err, msg):
 func on_login_succeeded(msg):
 	print("succeeded")
 	successful_auth = true
+	get_flags()
+	
+func change_selection(new_selection):
+	var selection_list := decor_container.get_children()
+	var pos := selection_list.find(new_selection)
+	
+	if (pos != -1 && pos != currently_selected_decoration):
+		selection_list[currently_selected_decoration].texture_normal = unselected_texture
+		currently_selected_decoration = pos
 	
 func check_if_off_screen():
 	for enemy in enemy_holder.get_children():
@@ -163,8 +204,19 @@ func _on_enter_button_down() -> void:
 		var entered_message := message_text.text
 		
 		if (entered_message.length() > 0 && entered_name.length() > 0):
-			db_ref.push({'name': entered_name,'message': entered_message,'picked': 2,'x': character.global_position.x}) 
+			if (entered_message.length() > 200):
+				entered_message = entered_message.left(200 - entered_message.length())
+				
+			db_ref.push({'name': entered_name,'message': entered_message,'picked': currently_selected_decoration,'x': character.global_position.x}) 
 			
 	if (can_restart):	
 		get_tree().reload_current_scene()
 			
+func _on_message_entry_text_changed() -> void:
+	var message_length := message_text.text.length()
+	word_count.text = str(message_length) + "/200"
+	
+	if (message_length > 200):
+		word_count.add_theme_color_override("default_color", over_limit_count_color) 
+	else:
+		word_count.add_theme_color_override("default_color", original_count_color) 

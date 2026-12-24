@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dujpyi2xhw6qo"]
+
+[ext_resource type="Texture2D" uid="uid://rgkd5uuxpif5" path="res://images/snowglobe.png" id="1_76ss4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32e5v"]
+size = Vector2(105, 113)
+
+[node name="flag" type="Node2D" unique_id=1226190859]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=881545433]
+texture = ExtResource("1_76ss4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=995993288]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1413981613]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_32e5v")
