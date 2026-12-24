@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cp4dkdrakcxar" path="res://scripts/state_manager.gd" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://uhk2f8qfpe5w" path="res://scenes/reindeer.tscn" id="2_vtaks"]
 [ext_resource type="PackedScene" uid="uid://b54ejwv0x37yh" path="res://scenes/border.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://bgnh8ceff5yda" path="res://scenes/snowflake.tscn" id="3_dinhu"]
 [ext_resource type="PackedScene" uid="uid://bruci27wopoep" path="res://scenes/candy.tscn" id="3_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://cvvdxclajsnq7" path="res://scenes/player.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://bfsm27f35y4pe" path="res://scenes/enemy_bird.tscn" id="4_dinhu"]
@@ -228,6 +229,7 @@ dist_teller = NodePath("../CanvasLayer/Distance")
 tutorial = NodePath("../CanvasLayer/Tutorial")
 spawn_timer = NodePath("Spawn")
 reindeer = ExtResource("2_vtaks")
+snowflake = ExtResource("3_dinhu")
 candy = ExtResource("3_kvpfn")
 enemy_bird = ExtResource("4_dinhu")
 enemy_holder = NodePath("../EnemyHolder")

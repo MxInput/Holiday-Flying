@@ -55,6 +55,7 @@ frame_progress = 0.60364985
 
 [node name="Area2D" type="Area2D" parent="." unique_id=792234314]
 script = ExtResource("3_h2ltq")
+enemy_name = "Reindeer"
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1224700039]
 position = Vector2(-5.5, -2)

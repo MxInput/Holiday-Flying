@@ -60,6 +60,7 @@ frame_progress = 0.22032727
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1511060113]
 script = ExtResource("3_bxg7b")
+enemy_name = "Bird"
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1498121681]
 position = Vector2(1, -4.5)

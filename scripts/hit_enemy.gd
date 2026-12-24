@@ -5,6 +5,8 @@ extends Area2D
 var game : Node
 var state_manager : Node
 
+@export var enemy_name : String
+
 func _ready() -> void:
 	game = root.find_child("Game", true, false)
 	state_manager = game.find_child("StateManager", true, false)

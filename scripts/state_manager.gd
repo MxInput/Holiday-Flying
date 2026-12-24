@@ -25,16 +25,20 @@ const DIST_INC := 0.2
 @export var spawn_timer : Timer
 
 @export var reindeer : PackedScene
+@export var snowflake : PackedScene
 @export var candy : PackedScene
 @export var enemy_bird : PackedScene
 
-@onready var enemies := [reindeer, candy, enemy_bird]
+@onready var enemies := [reindeer, candy, enemy_bird, snowflake]
 @export var enemy_holder : Node
 
 var successful_auth := false
 
 const MIN_Y_FLYING := -300
 const MAX_Y_FLYING := -150
+
+const MIN_Y_SNOW := -80
+const MAX_Y_SNOW := 124
 
 const SPAWN_OFFSET := 1500
 
@@ -47,12 +51,15 @@ func is_alive() -> bool:
 func pick_random_enemy() -> void:
 	var chosen_enemy = enemies.pick_random()
 	var spawned_enemy = chosen_enemy.instantiate()
+	var spawned_area = spawned_enemy.find_child("Area2D", false, true)
 	
 	enemy_holder.add_child(spawned_enemy)
 	spawned_enemy.global_position.x = character.global_position.x + SPAWN_OFFSET
 	
-	if (spawned_enemy.name == "enemy_bird"):
+	if (spawned_area.enemy_name == "Bird"):
 		spawned_enemy.global_position.y = randf_range(MAX_Y_FLYING, MIN_Y_FLYING)
+	elif (spawned_area.enemy_name == "Snowflake"):
+		spawned_enemy.global_position.y = randf_range(MIN_Y_SNOW, MAX_Y_SNOW)
 	else:
 		spawned_enemy.global_position.y = player.global_position.y
 	

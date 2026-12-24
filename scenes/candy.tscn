@@ -16,6 +16,7 @@ texture = ExtResource("1_unhbl")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=296445515]
 script = ExtResource("2_v72dg")
+enemy_name = "Candy"
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1216584130]
 position = Vector2(3, 8.5)
