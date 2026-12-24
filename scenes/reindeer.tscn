@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://uhk2f8qfpe5w"]
+
+[ext_resource type="Texture2D" uid="uid://b8gfncsgmn7nc" path="res://images/reindeer.png" id="1_15ei7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mej25"]
+atlas = ExtResource("1_15ei7")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2ltq"]
+atlas = ExtResource("1_15ei7")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eajid"]
+atlas = ExtResource("1_15ei7")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvqds"]
+atlas = ExtResource("1_15ei7")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g62h8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mej25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2ltq")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_eajid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvqds")
+}],
+"loop": 1,
+"name": &"trot",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i52u3"]
+size = Vector2(97, 104)
+
+[node name="reindeer" type="Node2D" unique_id=939512583]
+z_index = 2
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2076210907]
+sprite_frames = SubResource("SpriteFrames_g62h8")
+animation = &"trot"
+autoplay = "trot"
+frame_progress = 0.036756188
+
+[node name="Area2D" type="Area2D" parent="." unique_id=792234314]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1224700039]
+position = Vector2(-5.5, -2)
+shape = SubResource("RectangleShape2D_i52u3")

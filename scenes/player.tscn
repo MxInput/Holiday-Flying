@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cvvdxclajsnq7"]
 
-[ext_resource type="Script" uid="uid://bu1bawb0ah6x4" path="res://images/scripts/movement.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bu1bawb0ah6x4" path="res://scripts/movement.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://dyfhexvojovi7" path="res://images/birdie.png" id="2_g2els"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]

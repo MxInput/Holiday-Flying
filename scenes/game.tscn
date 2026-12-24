@@ -1,13 +1,15 @@
 [gd_scene format=4 uid="uid://d0dr1t6fe8qc4"]
 
-[ext_resource type="Script" uid="uid://cp4dkdrakcxar" path="res://images/scripts/state_manager.gd" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://cp4dkdrakcxar" path="res://scripts/state_manager.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://uhk2f8qfpe5w" path="res://scenes/reindeer.tscn" id="2_vtaks"]
 [ext_resource type="PackedScene" uid="uid://b54ejwv0x37yh" path="res://scenes/border.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://bruci27wopoep" path="res://scenes/candy.tscn" id="3_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://cvvdxclajsnq7" path="res://scenes/player.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://bfsm27f35y4pe" path="res://scenes/enemy_bird.tscn" id="4_dinhu"]
 [ext_resource type="Texture2D" uid="uid://l2qxjsb83fi8" path="res://images/ground.png" id="4_lbhrr"]
 [ext_resource type="FontFile" uid="uid://dl0sueqwotdk3" path="res://fonts/RonysiswadiArchitect4-qZmp2.ttf" id="4_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://byqmamjce48jw" path="res://images/map.png" id="5_iywne"]
 [ext_resource type="Texture2D" uid="uid://cic6v2evc0vn2" path="res://images/above_sky.png" id="6_p57ef"]
-[ext_resource type="Texture2D" uid="uid://brjiu7uvxpyb4" path="res://icon.svg" id="8_gee14"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g2els"]
 texture = ExtResource("4_lbhrr")
@@ -217,13 +219,22 @@ sources/1 = SubResource("TileSetAtlasSource_iywne")
 
 [node name="Game" type="Node" unique_id=1435704927]
 
-[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "borders", "camera", "dist_teller", "tutorial")]
+[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder")]
 script = ExtResource("1_uwrxv")
 player = NodePath("../Player")
 borders = NodePath("../Borders")
 camera = NodePath("../Camera2D")
 dist_teller = NodePath("../CanvasLayer/Distance")
 tutorial = NodePath("../CanvasLayer/Tutorial")
+spawn_timer = NodePath("Spawn")
+reindeer = ExtResource("2_vtaks")
+candy = ExtResource("3_kvpfn")
+enemy_bird = ExtResource("4_dinhu")
+enemy_holder = NodePath("../EnemyHolder")
+
+[node name="Spawn" type="Timer" parent="StateManager" unique_id=1221318828]
+wait_time = 10.0
+one_shot = true
 
 [node name="Borders" type="Node2D" parent="." unique_id=1542748401]
 position = Vector2(-576, -324)
@@ -281,6 +292,6 @@ tile_set = SubResource("TileSet_lnu2h")
 tile_map_data = PackedByteArray("AAD3//r/AQAAAAAAAAD3//v/AAAAAAAAAAD3//z/AAAAAAEAAAD3//3/AAAAAAIAAAD3//7/AAAAAAMAAAD3////AAAAAAQAAAD3/wAAAAAAAAUAAAD3/wEAAAAAAAYAAAD3/wIAAAAAAAcAAAD3/wMAAAAAAAgAAAD4//r/AQAAAAAAAAD4//v/AAABAAAAAAD4//z/AAABAAEAAAD4//3/AAABAAIAAAD4//7/AAABAAMAAAD4////AAABAAQAAAD4/wAAAAABAAUAAAD4/wEAAAABAAYAAAD4/wIAAAABAAcAAAD4/wMAAAABAAgAAAD5//r/AQAAAAAAAAD5//v/AAACAAAAAAD5//z/AAACAAEAAAD5//3/AAACAAIAAAD5//7/AAACAAMAAAD5////AAACAAQAAAD5/wAAAAACAAUAAAD5/wEAAAACAAYAAAD5/wIAAAACAAcAAAD5/wMAAAACAAgAAAD6//r/AQAAAAAAAAD6//v/AAADAAAAAAD6//z/AAADAAEAAAD6//3/AAADAAIAAAD6//7/AAADAAMAAAD6////AAADAAQAAAD6/wAAAAADAAUAAAD6/wEAAAADAAYAAAD6/wIAAAADAAcAAAD6/wMAAAADAAgAAAD7//r/AQAAAAAAAAD7//v/AAAEAAAAAAD7//z/AAAEAAEAAAD7//3/AAAEAAIAAAD7//7/AAAEAAMAAAD7////AAAEAAQAAAD7/wAAAAAEAAUAAAD7/wEAAAAEAAYAAAD7/wIAAAAEAAcAAAD7/wMAAAAEAAgAAAD8//r/AQAAAAAAAAD8//v/AAAFAAAAAAD8//z/AAAFAAEAAAD8//3/AAAFAAIAAAD8//7/AAAFAAMAAAD8////AAAFAAQAAAD8/wAAAAAFAAUAAAD8/wEAAAAFAAYAAAD8/wIAAAAFAAcAAAD8/wMAAAAFAAgAAAD9//r/AQAAAAAAAAD9//v/AAAGAAAAAAD9//z/AAAGAAEAAAD9//3/AAAGAAIAAAD9//7/AAAGAAMAAAD9////AAAGAAQAAAD9/wAAAAAGAAUAAAD9/wEAAAAGAAYAAAD9/wIAAAAGAAcAAAD9/wMAAAAGAAgAAAD+//r/AQAAAAAAAAD+//v/AAAHAAAAAAD+//z/AAAHAAEAAAD+//3/AAAHAAIAAAD+//7/AAAHAAMAAAD+////AAAHAAQAAAD+/wAAAAAHAAUAAAD+/wEAAAAHAAYAAAD+/wIAAAAHAAcAAAD+/wMAAAAHAAgAAAD///r/AQAAAAAAAAD///v/AAAIAAAAAAD///z/AAAIAAEAAAD///3/AAAIAAIAAAD///7/AAAIAAMAAAD/////AAAIAAQAAAD//wAAAAAIAAUAAAD//wEAAAAIAAYAAAD//wIAAAAIAAcAAAD//wMAAAAIAAgAAAAAAPr/AQAAAAAAAAAAAPv/AAAJAAAAAAAAAPz/AAAJAAEAAAAAAP3/AAAJAAIAAAAAAP7/AAAJAAMAAAAAAP//AAAJAAQAAAAAAAAAAAAJAAUAAAAAAAEAAAAJAAYAAAAAAAIAAAAJAAcAAAAAAAMAAAAJAAgAAAABAPr/AQAAAAAAAAABAPv/AAAKAAAAAAABAPz/AAAKAAEAAAABAP3/AAAKAAIAAAABAP7/AAAKAAMAAAABAP//AAAKAAQAAAABAAAAAAAKAAUAAAABAAEAAAAKAAYAAAABAAIAAAAKAAcAAAABAAMAAAAKAAgAAAACAPr/AQAAAAAAAAACAPv/AAALAAAAAAACAPz/AAALAAEAAAACAP3/AAALAAIAAAACAP7/AAALAAMAAAACAP//AAALAAQAAAACAAAAAAALAAUAAAACAAEAAAALAAYAAAACAAIAAAALAAcAAAACAAMAAAALAAgAAAADAPr/AQAAAAAAAAADAPv/AAAMAAAAAAADAPz/AAAMAAEAAAADAP3/AAAMAAIAAAADAP7/AAAMAAMAAAADAP//AAAMAAQAAAADAAAAAAAMAAUAAAADAAEAAAAMAAYAAAADAAIAAAAMAAcAAAADAAMAAAAMAAgAAAAEAPr/AQAAAAAAAAAEAPv/AAANAAAAAAAEAPz/AAANAAEAAAAEAP3/AAANAAIAAAAEAP7/AAANAAMAAAAEAP//AAANAAQAAAAEAAAAAAANAAUAAAAEAAEAAAANAAYAAAAEAAIAAAANAAcAAAAEAAMAAAANAAgAAAAFAPr/AQAAAAAAAAAFAPv/AAAOAAAAAAAFAPz/AAAOAAEAAAAFAP3/AAAOAAIAAAAFAP7/AAAOAAMAAAAFAP//AAAOAAQAAAAFAAAAAAAOAAUAAAAFAAEAAAAOAAYAAAAFAAIAAAAOAAcAAAAFAAMAAAAOAAgAAAAGAPr/AQAAAAAAAAAGAPv/AAAPAAAAAAAGAPz/AAAPAAEAAAAGAP3/AAAPAAIAAAAGAP7/AAAPAAMAAAAGAP//AAAPAAQAAAAGAAAAAAAPAAUAAAAGAAEAAAAPAAYAAAAGAAIAAAAPAAcAAAAGAAMAAAAPAAgAAAAHAPr/AQAAAAAAAAAHAPv/AAAQAAAAAAAHAPz/AAAQAAEAAAAHAP3/AAAQAAIAAAAHAP7/AAAQAAMAAAAHAP//AAAQAAQAAAAHAAAAAAAQAAUAAAAHAAEAAAAQAAYAAAAHAAIAAAAQAAcAAAAHAAMAAAAQAAgAAAAIAPr/AQAAAAAAAAAIAPv/AAARAAAAAAAIAPz/AAARAAEAAAAIAP3/AAARAAIAAAAIAP7/AAARAAMAAAAIAP//AAARAAQAAAAIAAAAAAARAAUAAAAIAAEAAAARAAYAAAAIAAIAAAARAAcAAAAIAAMAAAARAAgAAAD3/wQAAAAAAAkAAAD4/wQAAAABAAkAAAD5/wQAAAACAAkAAAD6/wQAAAADAAkAAAD7/wQAAAAEAAkAAAD8/wQAAAAFAAkAAAD9/wQAAAAGAAkAAAD+/wQAAAAHAAkAAAD//wQAAAAIAAkAAAAAAAQAAAAJAAkAAAABAAQAAAAKAAkAAAACAAQAAAALAAkAAAADAAQAAAAMAAkAAAAEAAQAAAANAAkAAAAFAAQAAAAOAAkAAAAGAAQAAAAPAAkAAAAHAAQAAAAQAAkAAAAIAAQAAAARAAkAAAD0//r/AQAAAAAAAAD1//r/AQAAAAAAAAD2//r/AQAAAAAAAAAJAPr/AQAAAAAAAAAKAPr/AQAAAAAAAAALAPr/AQAAAAAAAAAMAPr/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g2els")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=54046696]
-position = Vector2(-176, 135)
-texture = ExtResource("8_gee14")
+[node name="EnemyHolder" type="Node" parent="." unique_id=2129399975]
+
+[connection signal="timeout" from="StateManager/Spawn" to="StateManager" method="_on_spawn_timeout"]

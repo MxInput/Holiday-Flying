@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bruci27wopoep"]
+
+[ext_resource type="Texture2D" uid="uid://dacd6dsgegppg" path="res://images/candy_cane.png" id="1_unhbl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v72dg"]
+size = Vector2(26, 109)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_unhbl"]
+size = Vector2(51, 35)
+
+[node name="Candy" type="Node2D" unique_id=2059234068]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=92256509]
+texture = ExtResource("1_unhbl")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=296445515]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1216584130]
+position = Vector2(3, 8.5)
+shape = SubResource("RectangleShape2D_v72dg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=168815245]
+position = Vector2(-15.5, -25.5)
+shape = SubResource("RectangleShape2D_unhbl")

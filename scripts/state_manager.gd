@@ -22,11 +22,37 @@ const DIST_INC := 0.2
 
 @export var tutorial : RichTextLabel
 
+@export var spawn_timer : Timer
+
+@export var reindeer : PackedScene
+@export var candy : PackedScene
+@export var enemy_bird : PackedScene
+
+@onready var enemies := [reindeer, candy, enemy_bird]
+@export var enemy_holder : Node
+
+const MIN_Y_FLYING := -300
+const MAX_Y_FLYING := -150
+
+const SPAWN_OFFSET := 1500
+
 func has_started() -> bool:
 	return (state != STATES.NOT_STARTED)
 	
 func is_alive() -> bool:
 	return (state == STATES.ALIVE)
+	
+func pick_random_enemy() -> void:
+	var chosen_enemy = enemies.pick_random()
+	var spawned_enemy = chosen_enemy.instantiate()
+	
+	enemy_holder.add_child(spawned_enemy)
+	spawned_enemy.global_position.x = character.global_position.x + SPAWN_OFFSET
+	
+	if (spawned_enemy.name == "enemy_bird"):
+		spawned_enemy.global_position.y = randf_range(MAX_Y_FLYING, MIN_Y_FLYING)
+	else:
+		spawned_enemy.global_position.y = player.global_position.y
 	
 func _process(delta):
 	if (Input.is_action_just_pressed("click")):
@@ -36,6 +62,7 @@ func _process(delta):
 			
 			tutorial.visible = false
 			dist_teller.visible = true
+			spawn_timer.start()
 		elif (is_alive()):
 			player.jump()
 			
@@ -46,3 +73,6 @@ func _process(delta):
 		distance += DIST_INC * delta
 		dist_teller.text = str(snapped(distance, 0.01)) + " miles"
 	
+func _on_spawn_timeout() -> void:
+	pick_random_enemy()
+	spawn_timer.start()
