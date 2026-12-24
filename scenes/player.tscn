@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cvvdxclajsnq7"]
 
-[ext_resource type="Script" uid="uid://bu1bawb0ah6x4" path="res://movement.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bu1bawb0ah6x4" path="res://images/scripts/movement.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://dyfhexvojovi7" path="res://images/birdie.png" id="2_g2els"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
@@ -165,19 +165,29 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
-size = Vector2(64, 64)
+size = Vector2(36, 45)
 
-[node name="Player" type="Node2D" unique_id=191545451 node_paths=PackedStringArray("rb")]
+[node name="Player" type="Node2D" unique_id=191545451 node_paths=PackedStringArray("character", "sprite", "unground_timer")]
 script = ExtResource("1_3vyb7")
-rb = NodePath("")
+character = NodePath("Character")
+sprite = NodePath("Character/AnimatedSprite2D")
+unground_timer = NodePath("Character/Unground")
 
 [node name="Character" type="CharacterBody2D" parent="." unique_id=1858878704]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Character" unique_id=2118269645]
+z_index = 2
 sprite_frames = SubResource("SpriteFrames_g2els")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.32921273
+frame_progress = 0.85497886
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Character" unique_id=1284829372]
+position = Vector2(2, 0.5)
 shape = SubResource("RectangleShape2D_3vyb7")
+
+[node name="Unground" type="Timer" parent="Character" unique_id=763898863]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="timeout" from="Character/Unground" to="." method="_on_unground_timeout"]
