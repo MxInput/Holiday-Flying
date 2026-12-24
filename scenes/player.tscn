@@ -2,6 +2,22 @@
 
 [ext_resource type="Script" uid="uid://bu1bawb0ah6x4" path="res://scripts/movement.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://dyfhexvojovi7" path="res://images/birdie.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://blrv44t0cyhs1" path="res://images/dust.png" id="3_qhqgy"]
+
+[sub_resource type="Gradient" id="Gradient_dqkch"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5254902)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dqkch"]
+gradient = SubResource("Gradient_dqkch")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g2els"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 20.0
+gravity = Vector3(0, 98, 0)
+scale_min = 0.12
+scale_max = 0.19999999
+color_ramp = SubResource("GradientTexture1D_dqkch")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
 atlas = ExtResource("2_g2els")
@@ -167,13 +183,26 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
 size = Vector2(36, 45)
 
-[node name="Player" type="Node2D" unique_id=191545451 node_paths=PackedStringArray("character", "sprite", "unground_timer")]
+[node name="Player" type="Node2D" unique_id=191545451 node_paths=PackedStringArray("character", "sprite", "unground_timer", "dust")]
 script = ExtResource("1_3vyb7")
 character = NodePath("Character")
 sprite = NodePath("Character/AnimatedSprite2D")
 unground_timer = NodePath("Character/Unground")
+dust = NodePath("Character/Dust")
 
 [node name="Character" type="CharacterBody2D" parent="." unique_id=1858878704]
+
+[node name="Dust" type="GPUParticles2D" parent="Character" unique_id=2118113605]
+z_index = 2
+position = Vector2(-2, 22)
+emitting = false
+amount = 24
+texture = ExtResource("3_qhqgy")
+lifetime = 0.15000000000000002
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Character" unique_id=2118269645]
 z_index = 2

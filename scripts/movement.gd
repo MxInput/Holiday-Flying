@@ -13,6 +13,8 @@ const WALK_SPEED := 200
 
 var grounded := true
 
+@export var dust : GPUParticles2D
+
 func start_moving():
 	character.velocity.x = WALK_SPEED
 	sprite.play("walk")
@@ -23,6 +25,7 @@ func end_moving():
 
 func jump():
 	character.velocity.y -= JUMP_STRENGTH
+	dust.emitting = true 
 	
 	if (grounded):
 		sprite.play("grounded")
@@ -42,9 +45,11 @@ func _process(delta: float) -> void:
 			
 			if (collision.get_collider().get_parent().name == "Ground"):
 				grounded = true
+				dust.emitting = true 
 				
 				if (sprite.animation != "walk"):
 					sprite.play("walk")
 
 func _on_unground_timeout() -> void:
-	sprite.play("jump")
+	if (state_manager.is_alive()):
+		sprite.play("jump")

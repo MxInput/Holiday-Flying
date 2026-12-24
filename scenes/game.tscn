@@ -220,9 +220,10 @@ sources/1 = SubResource("TileSetAtlasSource_iywne")
 
 [node name="Game" type="Node" unique_id=1435704927]
 
-[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder")]
+[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder")]
 script = ExtResource("1_uwrxv")
 player = NodePath("../Player")
+plr_sprite = NodePath("../Player/Character/AnimatedSprite2D")
 borders = NodePath("../Borders")
 camera = NodePath("../Camera2D")
 dist_teller = NodePath("../CanvasLayer/Distance")
@@ -298,3 +299,5 @@ tile_set = SubResource("TileSet_g2els")
 [node name="EnemyHolder" type="Node" parent="." unique_id=2129399975]
 
 [connection signal="timeout" from="StateManager/Spawn" to="StateManager" method="_on_spawn_timeout"]
+
+[editable path="Player"]

@@ -9,6 +9,7 @@ enum STATES {
 var state = STATES.NOT_STARTED
 
 @export var player : Node2D
+@export var plr_sprite : AnimatedSprite2D
 @onready var character : CharacterBody2D = player.find_child("Character")
 @export var borders : Node2D
 
@@ -92,7 +93,7 @@ func _process(delta):
 			dist_teller.visible = true
 			spawn_timer.start()
 		elif (is_alive()):
-			player.jump()
+			player.jump()		
 			
 	if (is_alive()):
 		borders.global_position.x = character.global_position.x 
