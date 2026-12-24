@@ -48,6 +48,9 @@ const SCREEN_OFFSET := 300
 const SPAWN_DEC := 0.001
 const SPAWN_LOWEST_TIME := 1.0
 
+@export var end_timer : Timer
+var can_restart := false
+
 func has_started() -> bool:
 	return (state != STATES.NOT_STARTED)
 	
@@ -97,7 +100,9 @@ func _process(delta):
 			dist_teller.visible = true
 			spawn_timer.start()
 		elif (is_alive()):
-			player.jump()		
+			player.jump()	
+		elif (can_restart):	
+			get_tree().reload_current_scene()
 			
 	if (is_alive()):
 		borders.global_position.x = character.global_position.x 
@@ -119,7 +124,9 @@ func hit() -> void:
 		state = STATES.DEAD
 		player.end_moving()
 		
+		end_timer.start()
 		var db_ref = Firebase.Database.get_database_reference("gifts", {})
+		death_text.visible = true	
 			
 		if (successful_auth):
 			print("updated all")
@@ -129,3 +136,6 @@ func _on_spawn_timeout() -> void:
 	if (is_alive()):
 		pick_random_enemy()
 		spawn_timer.start()
+
+func _on_ended_timeout() -> void:
+	can_restart = true
