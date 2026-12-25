@@ -75,6 +75,9 @@ var currently_selected_decoration := 0
 @export var flag : PackedScene
 @export var flag_container : Node
 
+@export var death_sound : AudioStreamPlayer
+@export var start_sound : AudioStreamPlayer
+
 func has_started() -> bool:
 	return (state != STATES.NOT_STARTED)
 	
@@ -162,6 +165,7 @@ func check_if_off_screen():
 func _process(delta):
 	if (Input.is_action_just_pressed("click")):
 		if (!has_started()):
+			start_sound.play()
 			state = STATES.ALIVE
 			player.start_moving()
 			
@@ -195,6 +199,7 @@ func hit() -> void:
 		
 		var tween = get_tree().create_tween()
 		tween.tween_property(death_menu, "global_position", Vector2(death_menu.global_position.x, 228.0), 0.4)
+		death_sound.play()
 	
 func _on_spawn_timeout() -> void:
 	if (is_alive()):

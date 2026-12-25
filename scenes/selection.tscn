@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://br7us881q5syi"]
 
+[ext_resource type="AudioStream" uid="uid://bqdq5ui8gs1yc" path="res://sfx/select.mp3" id="1_ahe6p"]
 [ext_resource type="Texture2D" uid="uid://2jgprrqk3ogs" path="res://images/outline.png" id="1_pnwr1"]
 [ext_resource type="Texture2D" uid="uid://01ew6fepfd5g" path="res://images/selected_outline.png" id="2_kp6es"]
 [ext_resource type="Texture2D" uid="uid://cfrxvta0hhdn6" path="res://images/bell.png" id="3_kp6es"]
@@ -9,6 +10,7 @@
 custom_minimum_size = Vector2(64, 64)
 offset_right = 64.0
 offset_bottom = 64.0
+theme_override_sounds/hover_sound = ExtResource("1_ahe6p")
 texture_normal = ExtResource("1_pnwr1")
 texture_hover = ExtResource("2_kp6es")
 ignore_texture_size = true

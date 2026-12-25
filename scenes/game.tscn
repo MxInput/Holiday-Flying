@@ -22,9 +22,13 @@
 [ext_resource type="PackedScene" uid="uid://dujpyi2xhw6qo" path="res://scenes/flag.tscn" id="12_bt5mj"]
 [ext_resource type="Texture2D" uid="uid://k2p1qycf778o" path="res://images/behind_instruction.png" id="12_rysoc"]
 [ext_resource type="Texture2D" uid="uid://dp0edyx4obkpc" path="res://images/enter_btn.png" id="12_ssvqc"]
-[ext_resource type="Texture2D" uid="uid://bnrh6j5k0gulx" path="res://images/behind_restart.png" id="13_ssvqc"]
 [ext_resource type="PackedScene" uid="uid://br7us881q5syi" path="res://scenes/selection.tscn" id="14_rysoc"]
+[ext_resource type="AudioStream" uid="uid://bqdq5ui8gs1yc" path="res://sfx/select.mp3" id="19_suyxu"]
 [ext_resource type="Script" uid="uid://jslf1h5rkvdu" path="res://scenes/message_display.gd" id="22_e1j6l"]
+[ext_resource type="AudioStream" uid="uid://bpj3oerw484q6" path="res://sfx/flap.mp3" id="26_bhx41"]
+[ext_resource type="AudioStream" uid="uid://cold2homxd5vb" path="res://sfx/death.mp3" id="27_qnb83"]
+[ext_resource type="AudioStream" uid="uid://kqgyunlnuxnq" path="res://sfx/start.mp3" id="28_sww3w"]
+[ext_resource type="AudioStream" uid="uid://bybrto4o1qcsc" path="res://sfx/theme.wav" id="29_suyxu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g2els"]
 texture = ExtResource("4_lbhrr")
@@ -268,7 +272,7 @@ text = "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder", "end_timer", "death_menu", "name_text", "message_text", "decor_container", "word_count", "flag_container")]
+[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder", "end_timer", "death_menu", "name_text", "message_text", "decor_container", "word_count", "flag_container", "death_sound", "start_sound")]
 script = ExtResource("1_uwrxv")
 player = NodePath("../Player")
 plr_sprite = NodePath("../Player/Character/AnimatedSprite2D")
@@ -298,6 +302,8 @@ original_count_color = Color(0.15686275, 0.36078432, 0.76862746, 1)
 over_limit_count_color = Color(0.6865867, 0.1696462, 0.22511497, 1)
 flag = ExtResource("12_bt5mj")
 flag_container = NodePath("../FlagContainer")
+death_sound = NodePath("../DeathSound")
+start_sound = NodePath("../StartSound")
 
 [node name="Spawn" type="Timer" parent="StateManager" unique_id=1221318828]
 wait_time = 3.0
@@ -315,10 +321,11 @@ position = Vector2(-576, -324)
 [node name="Ceiling" parent="Borders" unique_id=18235708 instance=ExtResource("2_yqjtg")]
 position = Vector2(0, -649)
 
-[node name="Player" parent="." unique_id=191545451 node_paths=PackedStringArray("state_manager") instance=ExtResource("3_lnu2h")]
+[node name="Player" parent="." unique_id=191545451 node_paths=PackedStringArray("state_manager", "flap_sound") instance=ExtResource("3_lnu2h")]
 z_index = 1
 position = Vector2(-487, 224)
 state_manager = NodePath("../StateManager")
+flap_sound = NodePath("../FlapSound")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=326008953]
 
@@ -368,14 +375,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("9_dinhu")
 
-[node name="DeathRestart" type="TextureButton" parent="CanvasLayer/DeathMenu" unique_id=393311259]
-layout_mode = 0
-offset_left = -6.5
-offset_top = -189.0
-offset_right = 893.5
-offset_bottom = 11.0
-texture_normal = ExtResource("13_ssvqc")
-
 [node name="DeathInstruction" type="TextureRect" parent="CanvasLayer/DeathMenu" unique_id=498585355]
 layout_mode = 0
 offset_left = -6.5
@@ -419,6 +418,7 @@ offset_right = 307.0
 offset_bottom = -122.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_sounds/hover_sound = ExtResource("19_suyxu")
 texture_normal = ExtResource("11_ca42v")
 ignore_texture_size = true
 stretch_mode = 0
@@ -436,6 +436,7 @@ offset_right = -117.0
 offset_bottom = -114.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_sounds/hover_sound = ExtResource("19_suyxu")
 texture_normal = ExtResource("12_ssvqc")
 texture_pressed = ExtResource("12_ssvqc")
 texture_hover = ExtResource("12_ssvqc")
@@ -482,6 +483,22 @@ tile_set = SubResource("TileSet_g2els")
 [node name="EnemyHolder" type="Node" parent="." unique_id=2129399975]
 
 [node name="FlagContainer" type="Node" parent="." unique_id=1179885025]
+
+[node name="FlapSound" type="AudioStreamPlayer" parent="." unique_id=1722872954]
+stream = ExtResource("26_bhx41")
+volume_db = -20.0
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=206505718]
+stream = ExtResource("27_qnb83")
+
+[node name="StartSound" type="AudioStreamPlayer" parent="." unique_id=144842405]
+stream = ExtResource("28_sww3w")
+volume_db = -20.0
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1199282104]
+stream = ExtResource("29_suyxu")
+volume_db = -10.0
+autoplay = true
 
 [connection signal="timeout" from="StateManager/Spawn" to="StateManager" method="_on_spawn_timeout"]
 [connection signal="timeout" from="StateManager/Ended" to="StateManager" method="_on_ended_timeout"]

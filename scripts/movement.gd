@@ -15,6 +15,8 @@ var grounded := true
 
 @export var dust : GPUParticles2D
 
+@export var flap_sound : AudioStreamPlayer
+
 func start_moving():
 	character.velocity.x = WALK_SPEED
 	sprite.play("walk")
@@ -34,6 +36,9 @@ func jump():
 	else:
 		if (sprite.animation != "jump"):
 			sprite.play("jump")
+			
+	if (!flap_sound.playing):
+		flap_sound.play()
 	
 func _process(delta: float) -> void:
 	character.velocity.y += GRAVITY * delta
