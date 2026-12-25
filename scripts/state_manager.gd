@@ -132,7 +132,7 @@ func new_data_update(received_info):
 	flag_container.add_child(new_flag)
 	
 	flag_sprite.texture = decorations[int(selection_value)]
-	flag_sprite.global_position = Vector2(pos_x, player.global_position.y)
+	new_flag.global_position = Vector2(pos_x, player.global_position.y)
 	
 	new_flag.plr_name = picked_name
 	new_flag.message = msg

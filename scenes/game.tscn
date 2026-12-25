@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://dp0edyx4obkpc" path="res://images/enter_btn.png" id="12_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://bnrh6j5k0gulx" path="res://images/behind_restart.png" id="13_ssvqc"]
 [ext_resource type="PackedScene" uid="uid://br7us881q5syi" path="res://scenes/selection.tscn" id="14_rysoc"]
+[ext_resource type="Script" uid="uid://jslf1h5rkvdu" path="res://scenes/message_display.gd" id="22_e1j6l"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g2els"]
 texture = ExtResource("4_lbhrr")
@@ -232,6 +233,15 @@ sources/1 = SubResource("TileSetAtlasSource_iywne")
 
 [node name="Game" type="Node" unique_id=1435704927]
 
+[node name="MessageDisplay" type="TextureRect" parent="." unique_id=2001078638]
+z_index = 4
+offset_left = 68.0
+offset_top = 410.0
+offset_right = 511.0
+offset_bottom = 598.0
+texture = ExtResource("6_p57ef")
+script = ExtResource("22_e1j6l")
+
 [node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder", "end_timer", "death_menu", "name_text", "message_text", "decor_container", "word_count", "flag_container")]
 script = ExtResource("1_uwrxv")
 player = NodePath("../Player")
@@ -293,6 +303,7 @@ offset_left = 18.0
 offset_top = 24.0
 offset_right = 1128.0
 offset_bottom = 124.0
+mouse_filter = 2
 theme_override_colors/default_color = Color(0.8700458, 0.6773272, 0.43631646, 1)
 theme_override_colors/font_shadow_color = Color(0.14117648, 0.06666667, 0.30588236, 0.53333336)
 theme_override_fonts/normal_font = ExtResource("4_u5sy4")
@@ -308,6 +319,7 @@ offset_left = 9.0
 offset_top = 12.0
 offset_right = 290.0
 offset_bottom = 97.0
+mouse_filter = 2
 theme_override_colors/default_color = Color(0.8700458, 0.6773272, 0.43631646, 1)
 theme_override_colors/font_shadow_color = Color(0.14117648, 0.06666667, 0.30588236, 0.53333336)
 theme_override_fonts/normal_font = ExtResource("4_u5sy4")
