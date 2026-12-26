@@ -272,7 +272,7 @@ text = "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "enemy_holder", "end_timer", "death_menu", "name_text", "message_text", "decor_container", "word_count", "flag_container", "death_sound", "start_sound")]
+[node name="StateManager" type="Node" parent="." unique_id=570760515 node_paths=PackedStringArray("player", "plr_sprite", "borders", "camera", "dist_teller", "tutorial", "spawn_timer", "double_spawn_timer", "enemy_holder", "end_timer", "death_menu", "name_text", "message_text", "decor_container", "word_count", "flag_container", "death_sound", "start_sound")]
 script = ExtResource("1_uwrxv")
 player = NodePath("../Player")
 plr_sprite = NodePath("../Player/Character/AnimatedSprite2D")
@@ -281,6 +281,7 @@ camera = NodePath("../Camera2D")
 dist_teller = NodePath("../CanvasLayer/Distance")
 tutorial = NodePath("../CanvasLayer/Tutorial")
 spawn_timer = NodePath("Spawn")
+double_spawn_timer = NodePath("DoubleSpawn")
 reindeer = ExtResource("2_vtaks")
 snowflake = ExtResource("3_dinhu")
 candy = ExtResource("3_kvpfn")
@@ -307,6 +308,10 @@ start_sound = NodePath("../StartSound")
 
 [node name="Spawn" type="Timer" parent="StateManager" unique_id=1221318828]
 wait_time = 3.0
+one_shot = true
+
+[node name="DoubleSpawn" type="Timer" parent="StateManager" unique_id=550792626]
+wait_time = 6.0
 one_shot = true
 
 [node name="Ended" type="Timer" parent="StateManager" unique_id=1628082310]
@@ -501,6 +506,7 @@ volume_db = -10.0
 autoplay = true
 
 [connection signal="timeout" from="StateManager/Spawn" to="StateManager" method="_on_spawn_timeout"]
+[connection signal="timeout" from="StateManager/DoubleSpawn" to="StateManager" method="_on_double_spawn_timeout"]
 [connection signal="timeout" from="StateManager/Ended" to="StateManager" method="_on_ended_timeout"]
 [connection signal="text_changed" from="CanvasLayer/DeathMenu/MessageEntry" to="StateManager" method="_on_message_entry_text_changed"]
 [connection signal="button_down" from="CanvasLayer/DeathMenu/Skip" to="StateManager" method="_on_skip_button_down"]

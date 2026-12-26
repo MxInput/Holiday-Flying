@@ -24,6 +24,7 @@ const DIST_INC := 0.2
 @export var tutorial : RichTextLabel
 
 @export var spawn_timer : Timer
+@export var double_spawn_timer : Timer
 
 @export var reindeer : PackedScene
 @export var snowflake : PackedScene
@@ -45,7 +46,9 @@ const SPAWN_OFFSET := 1500
 const SCREEN_OFFSET := 300
 
 const SPAWN_DEC := 0.001
+const SPAWN2_DEC := 0.0005
 const SPAWN_LOWEST_TIME := 1.0
+const SPAWN2_LOWEST_TIME := 3.0
 
 @export var end_timer : Timer
 var can_restart := false
@@ -172,6 +175,7 @@ func _process(delta):
 			tutorial.visible = false
 			dist_teller.visible = true
 			spawn_timer.start()
+			double_spawn_timer.start()
 		elif (is_alive()):
 			player.jump()	
 
@@ -189,6 +193,12 @@ func _process(delta):
 		
 		if (spawn_timer.wait_time <= SPAWN_LOWEST_TIME):
 			spawn_timer.wait_time = SPAWN_LOWEST_TIME
+			
+	if (is_alive() && double_spawn_timer.wait_time > SPAWN2_LOWEST_TIME):
+		double_spawn_timer.wait_time -= SPAWN2_DEC * delta
+		
+		if (double_spawn_timer.wait_time <= SPAWN2_LOWEST_TIME):
+			double_spawn_timer.wait_time = SPAWN2_LOWEST_TIME
 	
 func hit() -> void:
 	if (state != STATES.DEAD):
@@ -238,3 +248,9 @@ func _on_message_entry_text_changed() -> void:
 		word_count.add_theme_color_override("default_color", over_limit_count_color) 
 	else:
 		word_count.add_theme_color_override("default_color", original_count_color) 
+
+
+func _on_double_spawn_timeout() -> void:
+	if (is_alive()):
+		pick_random_enemy()
+		double_spawn_timer.start()
